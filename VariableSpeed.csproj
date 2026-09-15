@@ -6,7 +6,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<RimWorldManagedPath>..\..\..\..\..\..\..\Games\Rimworld\RimWorldWin64_Data\Managed</RimWorldManagedPath>
+		<RimWorldManagedPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManagedPath>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -17,33 +17,36 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		
 		<Reference Include="0Harmony">
-			<HintPath>0Harmony.dll</HintPath>
+			<HintPath>Lib\0Harmony.dll</HintPath>
 			<Private>true</Private>
 		</Reference>
-	</ItemGroup>
-
-	<ItemGroup>
+		
 		<Reference Include="Assembly-CSharp">
-			<HintPath>..\..\..\..\..\..\..\Games\Rimworld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+			<HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+			<Private>false</Private>
 		</Reference>
-
+		
 		<Reference Include="UnityEngine.CoreModule">
-			<HintPath>..\..\..\..\..\..\..\Games\Rimworld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+			<HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+			<Private>false</Private>
 		</Reference>
-
+		
 		<Reference Include="UnityEngine.TextRenderingModule">
-			<HintPath>..\..\..\..\..\..\..\Games\Rimworld\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+			<HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+			<Private>false</Private>
 		</Reference>
+		
 	</ItemGroup>
 
-	<Target Name="MergeHarmony" AfterTargets="CopyFilesToOutputDirectory">
+	<Target Name="MergeHarmony" AfterTargets="Build">
 
 		<ItemGroup>
 			<AssembliesToMerge Include="$(TargetPath)" />
-			<AssembliesToMerge Include="$(TargetDir)0Harmony.dll" />
+			<AssembliesToMerge Include="$(MSBuildProjectDirectory)\Lib\0Harmony.dll" />
 
-			<ILRepackLibraryPath Include="$(RimWorldManagedPath)" />
+			<ILRepackLibraryPath Include="$(MSBuildProjectDirectory)\Lib" />
 		</ItemGroup>
 
 		<PropertyGroup>
@@ -59,8 +62,7 @@
 			AllowDuplicateResources="false"
 			Parallel="true"
 			LibraryPath="@(ILRepackLibraryPath)"
-			Internalize="$(Internalize)"
-    />
+			Internalize="$(Internalize)" />
 
 		<Copy
 			SourceFiles="$(MergedOutput)"
